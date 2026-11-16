@@ -68,7 +68,7 @@ def build(b):
         f'<a href="mailto:{esc(b["email"])}">{esc(b["email"])}</a>'
     services = "".join(
         f'<div class="service"><span class="num">{"i ii iii".split()[i]}.</span><h3>{esc(h)}</h3><p>{esc(p)}</p></div>'
-        for i, (h, p) in enumerate(SERVICES[b["theme"]]))
+        for i, (h, p) in enumerate(b.get("services") or SERVICES[b["theme"]]))
     addr_q = re.sub(r"\s+", "+", f'{b["street"]} {b["city"]}')
     hero_shape = "200px 200px 24px 24px" if t["arch"] else t["radius"]
     photo_shape = "200px 200px 18px 18px" if t["arch"] else t["radius"]
